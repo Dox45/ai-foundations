@@ -20,12 +20,17 @@ dependencies = [
     "keras-hub >= 0.26.0",
     "matplotlib >= 3.8.0",
     "numpy >= 2.1.0",
-    "orbax-checkpoint >= 0.12.7",
+    "orbax-checkpoint >= 0.12.12",
     "pandas >= 2.2.2",
     "plotly >= 5.24.1",
+    # Prevent transitive dependencies from downgrading protobuf to 6.x;
+    # sentencepiece >= 0.2.3 requires protobuf >= 7.36.1 gencode, while
+    # xmanager >= 0.8.2 (pulled in via kauldron) hard-pins protobuf < 7.
+    "protobuf >= 7.36.1, < 8.0.0",
     "scikit-learn >= 1.4.0",
     "tqdm >= 4.66.0",
     "typeguard >= 4.4.1, < 4.5.0",
+    "xmanager <= 0.8.1",
 ]
 
 [project.urls]
