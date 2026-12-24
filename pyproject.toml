@@ -12,21 +12,24 @@ classifiers = [  # List of https://pypi.org/classifiers/
 ]
 dependencies = [
     "flax >= 0.12.9",
-    "gemma == 4.0.1",
+    "gemma >= 4.0.1, < 5.0.0",
     "IPython >= 7.34.0",
-    "jax == 0.11.1",
+    "jax >= 0.11.1",
     "kauldron >= 1.4.4",
-    "keras == 3.13.2",
-    "keras_hub == 0.26.0",
+    "keras >= 3.13.2",
+    "keras-hub >= 0.26.0",
+    "matplotlib >= 3.8.0",
     "numpy >= 2.1.0",
-    "orbax-checkpoint == 0.12.7",
+    "orbax-checkpoint >= 0.12.7",
     "pandas >= 2.2.2",
-    "plotly == 5.24.1",
-    "typeguard == 4.4.4",
+    "plotly >= 5.24.1",
+    "scikit-learn >= 1.4.0",
+    "tqdm >= 4.66.0",
+    "typeguard >= 4.4.1, < 4.5.0",
 ]
 
 [project.urls]
-repository = "https://github.com/google-deepmind/ai-foundations"
+repository = "https://github.com/Dox45/ai-foundations"
 
 [project.optional-dependencies]
 # Development deps (unittest, linting, formating,...)

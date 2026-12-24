@@ -83,8 +83,9 @@ def plot_next_token(
   # Reverse to get highest probabilities first.
   indices = indices[-keep_top:][::-1]
 
-  # Get the probabilities and corresponding tokens.
-  probs = probs[indices].astype(np.float32)
+  # Get the probabilities and corresponding tokens as NumPy arrays for
+  # compatibility with Plotly 5/6/7+.
+  probs = np.asarray(probs[indices], dtype=np.float32)
 
   if tokenizer is not None:
     # Decode indices using tokenizer.
@@ -94,7 +95,7 @@ def plot_next_token(
     tokens = list(probs_or_logits.keys())
   else:
     # Return the raw indices if no decoding information is supplied.
-    tokens = indices
+    tokens = np.asarray(indices)
 
   # Create the bar plot using Plotly.
   fig = px.bar(x=tokens, y=probs)

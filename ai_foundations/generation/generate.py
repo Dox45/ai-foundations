@@ -111,7 +111,7 @@ def generate_text(
     x = jnp.array([x])
 
     # Get predictions from the model.
-    y = model.predict(x, verbose="0")
+    y = model.predict(x, verbose=0)
 
     # Apply softmax to convert logits to probabilities.
     probabilities = ops.softmax(y, axis=-1)
